@@ -139,7 +139,7 @@ export const getProductsBycollection = async (req, res) => {
         "Stones",
         "Faransawi",
         "Guntino",
-        "Baati",
+        "Jerseys",
         "Hido Iyo Dhaqan",
       ].includes(collection)
     ) {

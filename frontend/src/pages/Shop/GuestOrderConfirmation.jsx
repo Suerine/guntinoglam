@@ -1,14 +1,16 @@
-import { useEffect, useState } from "react"
+import { useEffect, useState, useContext } from "react"
 import { useSearchParams, Link } from "react-router-dom"
 import API from "../../api/axios"
 import Breadcrumb from "../../components/ui/Breadcrumb"
 import { FiCheck, FiMail, FiDownload } from "react-icons/fi"
+import { CurrencyContext } from "../../context/CurrencyContext"
 
 const GuestOrderConfirmation = () => {
   const [searchParams] = useSearchParams()
   const [order, setOrder] = useState(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(null)
+  const { formatPrice } = useContext(CurrencyContext)
 
   const orderId = searchParams.get("orderId")
   const email = searchParams.get("email")
@@ -174,7 +176,7 @@ const GuestOrderConfirmation = () => {
                     </p>
                   </div>
                   <p style={{ fontFamily: '"Cormorant Garamond", serif', fontSize: '0.95rem', fontWeight: 300, color: '#191A23' }}>
-                    KSh {(item.price * item.quantity).toLocaleString()}
+                    {formatPrice(item.price * item.quantity)}
                   </p>
                 </div>
               ))}
@@ -187,7 +189,7 @@ const GuestOrderConfirmation = () => {
               Total Amount
             </p>
             <p style={{ fontFamily: '"Cormorant Garamond", serif', fontSize: '1.75rem', fontWeight: 300, color: '#191A23' }}>
-              KSh {order.totalPrice?.toLocaleString()}
+              {formatPrice(order.totalPrice)}
             </p>
           </div>
 
@@ -291,9 +293,9 @@ Dear ${order.guestName},
 Thank you for your order!
 
 Items:
-${order.orderItems?.map(item => `- ${item.name} (${item.size}) x${item.quantity} - KSh ${(item.price * item.quantity).toLocaleString()}`).join('\n')}
+${order.orderItems?.map(item => `- ${item.name} (${item.size}) x${item.quantity} - ${formatPrice(item.price * item.quantity)}`).join('\n')}
 
-Total: KSh ${order.totalPrice?.toLocaleString()}
+Total: ${formatPrice(order.totalPrice)}
 
 Delivery Address:
 ${order.shippingAddress?.address}

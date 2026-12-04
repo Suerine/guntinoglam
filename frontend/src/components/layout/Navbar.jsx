@@ -47,7 +47,6 @@ function Navbar() {
     { to: "/products?collection=Stones", label: "Stones" },
     { to: "/products?collection=Faransawi", label: "Faransawi" },
     { to: "/products?collection=Guntino", label: "Guntino" },
-    { to: "/products?collection=Baati", label: "Baati" },
     { to: "/products?collection=Hido Iyo Dhaqan", label: "Hido Iyo Dhaqan" },
     { to: "/products?collection=Jerseys", label: "Jerseys" },
   ]

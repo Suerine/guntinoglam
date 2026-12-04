@@ -12,19 +12,17 @@ import StonesGroupPic from "../../assets/images/1S0A6496.jpg"
 import MaqbalGroupPic from "../../assets/images/HeroImg5.jpg"
 import FaransawiGroupPic from "../../assets/images/HeroImage.jpg"
 import GuntinoGroupPic from "../../assets/images/1S0A6647.jpeg"
-import BaatiGroupPic from "../../assets/images/IMG_3166.jpg"
 import HidoGroupPic from "../../assets/images/IMG_3274.png"
 import JerseysGroupPic from "../../assets/images/IMG_2998.jpg"
 
 
 const CATEGORIES = ["All", "Dirac"]
-const COLLECTIONS = ["All", "Maqbal", "Stones", "Faransawi", "Guntino", "Baati", "Hido Iyo Dhaqan", "Jerseys"]
+const COLLECTIONS = ["All", "Maqbal", "Stones", "Faransawi", "Guntino", "Jerseys", "Hido Iyo Dhaqan", "Jerseys"]
 const COLLECTION_IMAGES = {
   Maqbal: MaqbalGroupPic,
   Stones: StonesGroupPic,
   Faransawi: FaransawiGroupPic,
   Guntino: GuntinoGroupPic,
-  Baati: BaatiGroupPic,
   "Hido Iyo Dhaqan": HidoGroupPic,
   Jerseys: JerseysGroupPic,
 }

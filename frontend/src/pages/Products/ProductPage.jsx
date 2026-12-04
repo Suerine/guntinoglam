@@ -11,6 +11,7 @@ import { FaWhatsapp } from "react-icons/fa"
 import { FiShoppingCart, FiChevronRight, FiHeart, FiStar } from "react-icons/fi"
 import { WishlistContext } from "../../context/WishlistContext"
 import ShippingInfoDropdown from "../Shop/ShippingInformation"
+import PreOrderInfoDropdown from "../Shop/PreOrderInfoDropdown"
 import { generateProductSchema, generateBreadcrumbSchema, getCanonicalUrl } from "../../utils/seoUtils"
 
 const ProductPage = () => {
@@ -351,11 +352,21 @@ const ProductPage = () => {
             <div>
               <div className="flex items-center justify-between mb-3">
                 <p className="prod-dm text-xs tracking-[0.2em] uppercase text-gray-600 font-medium">Select Size</p>
-                {selectedSize && (
-                  <p className="prod-dm text-xs text-black font-medium">
-                    Selected: <span className="text-pink-500">{selectedSize}</span>
-                  </p>
-                )}
+                {selectedSize && (() => {
+                  const selectedSizeStock = product.sizes?.find(
+                    (sizeObj) => sizeObj.size === selectedSize
+                  )?.stock || 0
+
+                  return (
+                    <p className="prod-dm text-xs text-black font-medium flex items-center gap-2">
+                      <span>Selected: <span className="text-pink-500">{selectedSize}</span></span>
+                      <span className="text-gray-500">•</span>
+                      <span className={selectedSizeStock > 0 ? "text-gray-600" : "text-red-600"}>
+                        {selectedSizeStock} {selectedSizeStock === 1 ? "piece" : "pieces"} left
+                      </span>
+                    </p>
+                  )
+                })()}
               </div>
               <div className="grid grid-cols-5 sm:grid-cols-6 gap-2">
                 {product.sizes?.map((sizeObj, index) => {
@@ -384,7 +395,10 @@ const ProductPage = () => {
             <div className="h-px bg-gray-200" />
 
             {/* Shipping info */}
-            <ShippingInfoDropdown />
+            <div className="flex flex-col gap-3">
+              <ShippingInfoDropdown />
+              <PreOrderInfoDropdown />
+            </div>
 
             {/* CTAs */}
             <div className="space-y-3 pt-4">

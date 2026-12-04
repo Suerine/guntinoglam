@@ -1,6 +1,7 @@
 import { useContext } from "react"
 import { AuthContext } from "../../context/AuthContext"
 import { CartContext } from "../../context/CartContext"
+import { CurrencyContext } from "../../context/CurrencyContext"
 import { Trash2 } from "lucide-react"
 import { Link } from "react-router-dom"
 import { FiShoppingCart } from "react-icons/fi"
@@ -9,6 +10,7 @@ import Breadcrumb from "../../components/ui/Breadcrumb"
 const CartPage = () => {
   const { user } = useContext(AuthContext)
   const { cart, removeItem, updateQuantity } = useContext(CartContext)
+  const { formatPrice } = useContext(CurrencyContext)
 
   const normalizeItem = (item) => {
     if (user) {
@@ -112,7 +114,7 @@ const CartPage = () => {
                     {item.name}
                   </h3>
                   <p style={{ fontFamily: '"Cormorant Garamond", serif', fontSize: '1.1rem', fontWeight: 300, color: '#191A23' }}>
-                    KSh {(item.price * item.quantity).toLocaleString()}
+                    {formatPrice(item.price * item.quantity)}
                   </p>
 
                   {/* Quantity */}
@@ -149,7 +151,7 @@ const CartPage = () => {
                       }}
                     >+</button>
                     <span style={{ fontFamily: 'Montserrat, sans-serif', fontSize: '0.75rem', color: 'rgba(0,0,0,0.3)', letterSpacing: '0.1em' }}>
-                      × KSh {item.price?.toLocaleString()}
+                      × {formatPrice(item.price)}
                     </span>
                   </div>
                 </div>
@@ -187,7 +189,7 @@ const CartPage = () => {
                       {item.name} <span style={{ color: 'rgba(0,0,0,0.3)', fontSize: '0.8rem' }}>×{item.quantity}</span>
                     </p>
                     <p style={{ fontFamily: '"Cormorant Garamond", serif', fontSize: '0.95rem', fontWeight: 300, color: '#191A23' }}>
-                      KSh {(item.price * item.quantity).toLocaleString()}
+                      {formatPrice(item.price * item.quantity)}
                     </p>
                   </div>
                 ))}
@@ -200,7 +202,7 @@ const CartPage = () => {
                   Total
                 </p>
                 <p style={{ fontFamily: '"Cormorant Garamond", serif', fontSize: '2rem', fontWeight: 300, color: '#191A23' }}>
-                  KSh {totalPrice.toLocaleString()}
+                  {formatPrice(totalPrice)}
                 </p>
               </div>
 

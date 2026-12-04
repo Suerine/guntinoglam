@@ -1,6 +1,7 @@
 import { useState, useEffect, useContext } from 'react'
 import { AuthContext } from '../../context/AuthContext'
 import { CartContext } from '../../context/CartContext'
+import { CurrencyContext } from '../../context/CurrencyContext'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import API from '../../api/axios'
 import Breadcrumb from '../../components/ui/Breadcrumb'
@@ -9,6 +10,7 @@ import Layout from '../../components/layout/Layout'
 const Orders = () => {
   const { user } = useContext(AuthContext)
   const { fetchCart } = useContext(CartContext)
+  const { formatPrice } = useContext(CurrencyContext)
   const navigate = useNavigate()
   const [searchParams] = useSearchParams()
   
@@ -338,7 +340,7 @@ const OrderCard = ({ order }) => {
             fontWeight: 300,
             color: '#191A23',
           }}>
-            KSh {order.totalPrice?.toLocaleString() || '0'}
+            {formatPrice(order.totalPrice || 0)}
           </p>
           <p style={{
             fontFamily: 'Montserrat, sans-serif',

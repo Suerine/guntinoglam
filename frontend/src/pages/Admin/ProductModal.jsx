@@ -4,7 +4,7 @@ import toast from "react-hot-toast"
 import API from "../../api/axios"
 
 const CATEGORIES = ["Dirac"]
-const COLLECTIONS = ["Maqbal", "Stones", "Faransawi", "Guntino", "Baati", "Hido Iyo Dhaqan"]
+const COLLECTIONS = ["Maqbal", "Stones", "Faransawi", "Guntino", "Jerseys", "Hido Iyo Dhaqan"]
 
 const labelStyle = {
   fontFamily: 'Montserrat, sans-serif',

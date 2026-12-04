@@ -9,11 +9,13 @@ import ShippingForm from "../../components/ui/ShippingForm"
 import GuestCheckoutForm from "../../components/ui/GuestCheckoutForm"
 import OrderSummary from "../../components/ui/OrderSummary"
 import PaystackPayment from "./PaystackPayment"
+import { CurrencyContext } from "../../context/CurrencyContext"
 
 
 const CheckoutPage = () => {
   const { cart, clearCart } = useContext(CartContext)
   const { user } = useContext(AuthContext)
+  const { formatPrice } = useContext(CurrencyContext)
   const navigate = useNavigate()
 
   const [step, setStep] = useState(1)
@@ -374,7 +376,7 @@ const CheckoutPage = () => {
                    Amount to pay
                  </p>
                  <p style={{ fontFamily: '"Cormorant Garamond", serif', fontSize: '2rem', fontWeight: 300, color: '#191A23' }}>
-                   KSh {total.toLocaleString()}
+                   {formatPrice(total)}
                  </p>
                </div>
 

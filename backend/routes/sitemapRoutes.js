@@ -43,7 +43,7 @@ router.get("/api/sitemap.xml", async (req, res) => {
         changefreq: "weekly",
       },
       {
-        url: "/products?collection=Baati",
+        url: "/products?collection=Jerseys",
         priority: 0.8,
         changefreq: "weekly",
       },

@@ -119,7 +119,7 @@ const Footer = () => {
           <Link to="/products?collection=Stones" className="footer-link" onClick={scrollToTop}>Stones</Link>
           <Link to="/products?collection=Faransawi" className="footer-link" onClick={scrollToTop}>Faransawi</Link>
           <Link to="/products?collection=Guntino" className="footer-link" onClick={scrollToTop}>Guntino</Link>
-          <Link to="/products?collection=Baati" className="footer-link" onClick={scrollToTop}>Baati</Link>
+          <Link to="/products?collection=Jerseys" className="footer-link" onClick={scrollToTop}>Jerseys</Link>
           <Link to="/products?collection=Hido Iyo Dhaqan" className="footer-link" onClick={scrollToTop}>Hido Iyo Dhaqan</Link>
         </div>
 

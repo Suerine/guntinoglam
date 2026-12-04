@@ -17,7 +17,7 @@ const productSchema = new mongoose.Schema(
         "Stones",
         "Faransawi",
         "Guntino",
-        "Baati",
+        "Jerseys",
         "Hido Iyo Dhaqan",
       ],
       required: true,
