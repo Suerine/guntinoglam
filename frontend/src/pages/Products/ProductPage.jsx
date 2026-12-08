@@ -8,7 +8,7 @@ import { CurrencyContext } from "../../context/CurrencyContext"
 import { getWhatsAppLink } from "../../utils/helper"
 import { getOptimizedImage } from "../../utils/imageOptimization"
 import { FaWhatsapp } from "react-icons/fa"
-import { FiShoppingCart, FiChevronRight, FiHeart, FiStar } from "react-icons/fi"
+import { FiShoppingCart, FiChevronRight, FiHeart, FiStar, FiChevronDown } from "react-icons/fi"
 import { WishlistContext } from "../../context/WishlistContext"
 import ShippingInfoDropdown from "../Shop/ShippingInformation"
 import PreOrderInfoDropdown from "../Shop/PreOrderInfoDropdown"
@@ -37,7 +37,7 @@ const ProductPage = () => {
         setSelectedImage(res.data.images?.[0])
         setSelectedColor(res.data.colors?.[0] || null)
         setSelectedSize(res.data.sizes?.[0]?.size || null)
-        const related = await API.get(`/api/products?category=${res.data.category}&limit=8`)
+        const related = await API.get(`/api/products?category=${res.data.category}&limit=9`)
         setRelatedProducts(related.data.products || [])
       } catch (error) {
         console.error(error)
@@ -71,7 +71,7 @@ const ProductPage = () => {
     ]
   }
 
-  return filteredProducts.slice(0, 4)
+  return filteredProducts.slice(0, 8)
 }, [relatedProducts, product])
 
   if (!product) return (
@@ -309,93 +309,24 @@ const ProductPage = () => {
             {/* Divider */}
             <div className="h-px bg-gray-200" />
 
-            {/* Description */}
-            <p className="prod-dm text-gray-600 text-sm sm:text-base leading-relaxed">
-              {product.description}
-            </p>
-
-            {/* Color */}
-             {product.colors && product.colors.length > 0 && (
-               <div>
-                 <p style={{
-                   fontFamily: 'Montserrat, sans-serif',
-                   fontSize: '0.6rem',
-                   letterSpacing: '0.3em',
-                   textTransform: 'uppercase',
-                   color: 'rgba(0,0,0,0.35)',
-                   marginBottom: '0.75rem',
-                 }}>
-                   Available Colors
-                 </p>
-                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
-                   {product.colors.map((color, index) => (
-                     <span
-                       key={index}
-                       style={{
-                         fontFamily: 'Montserrat, sans-serif',
-                         fontSize: '0.6rem',
-                         letterSpacing: '0.15em',
-                         textTransform: 'uppercase',
-                         color: 'rgba(0,0,0,0.5)',
-                         border: '1px solid rgba(0,0,0,0.12)',
-                         padding: '0.3rem 0.85rem',
-                       }}
-                     >
-                       {color}
-                     </span>
-                   ))}
-                 </div>
-               </div>
-             )}
-
-            {/* Size selector */}
-            <div>
-              <div className="flex items-center justify-between mb-3">
-                <p className="prod-dm text-xs tracking-[0.2em] uppercase text-gray-600 font-medium">Select Size</p>
-                {selectedSize && (() => {
-                  const selectedSizeStock = product.sizes?.find(
-                    (sizeObj) => sizeObj.size === selectedSize
-                  )?.stock || 0
-
-                  return (
-                    <p className="prod-dm text-xs text-black font-medium flex items-center gap-2">
-                      <span>Selected: <span className="text-pink-500">{selectedSize}</span></span>
-                      <span className="text-gray-500">•</span>
-                      <span className={selectedSizeStock > 0 ? "text-gray-600" : "text-red-600"}>
-                        {selectedSizeStock} {selectedSizeStock === 1 ? "piece" : "pieces"} left
-                      </span>
-                    </p>
-                  )
-                })()}
-              </div>
-              <div className="grid grid-cols-5 sm:grid-cols-6 gap-2">
-                {product.sizes?.map((sizeObj, index) => {
-                  const isOutOfStock = sizeObj.stock === 0
-                  return (
-                    <button
-                      key={index}
-                      onClick={() => !isOutOfStock && setSelectedSize(sizeObj.size)}
-                      disabled={isOutOfStock}
-                      className={`py-2.5  text-sm prod-dm font-medium border-2 transition-all duration-200
-                        ${selectedSize === sizeObj.size
-                          ? "bg-black text-white border-black"
-                          : isOutOfStock
-                          ? "bg-gray-100 text-gray-400 border-gray-200 cursor-not-allowed opacity-50"
-                          : "bg-white text-gray-600 border-gray-300 hover:border-black hover:text-black"
-                        }`}
+            {/* Product information dropdowns */}
+            <div className="flex flex-col gap-2">
+              {product.description && (
+                <details className="group w-full border-b-2 border-gray-200 overflow-hidden bg-[#FFF7FF] shadow-sm">
+                  <summary className="w-full flex items-center justify-between px-5 py-4 text-left cursor-pointer list-none hover:bg-gray-50 transition">
+                    <h3
+                      className="font-semibold text-gray-900"
+                      style={{ fontFamily: '"Cormorant Garamond", serif' }}
                     >
-                      {sizeObj.size}
-                    </button>
-                  )
-                })}
-              </div>
-            </div>
-
-            {/* Divider */}
-            <div className="h-px bg-gray-200" />
-
-            {/* Shipping info */}
-            <div className="flex flex-col gap-3">
+                      Description
+                    </h3>
+                    <FiChevronDown className="w-5 h-5 text-gray-600 transition-transform duration-200 group-open:rotate-180" />
+                  </summary>
+                  <div className="px-5 pb-5 text-sm leading-7 text-gray-700">
+                    <p className="prod-dm whitespace-pre-line">{product.description}</p>
+                  </div>
+                </details>
+              )}
               <ShippingInfoDropdown />
               <PreOrderInfoDropdown />
             </div>
@@ -436,26 +367,11 @@ const ProductPage = () => {
               </a>
             </div>
 
-
-            {/* Stock info */}
-            <div className="prod-dm text-xs text-gray-500 space-y-1">
-              <p>SKU: <span className="text-gray-700 font-medium">{product.sku || "N/A"}</span></p>
-              {product.tags && product.tags.length > 0 && (
-                <div className="flex flex-wrap gap-2 pt-2">
-                  {product.tags.map((tag, index) => (
-                    <span key={index} className="bg-gray-100 text-gray-700 px-2 py-1 rounded text-xs">
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-              )}
-            </div>
-
           </div>
         </div>
 
         {/* Product details section */}
-        <div className="mb-20">
+        {/* <div className="mb-20">
           <div className="flex items-center gap-4 mb-6">
             <h2 className="font-playfair text-3xl sm:text-4xl text-black">Product Details</h2>
             <div className="flex-1 h-px bg-gray-200" />
@@ -490,7 +406,7 @@ const ProductPage = () => {
               </div>
             </div>
           </div>
-        </div>
+        </div> */}
 
         {/* Related products */}
         {relatedProducts.length > 0 && (

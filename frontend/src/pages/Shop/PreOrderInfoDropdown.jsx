@@ -5,24 +5,24 @@ export default function PreOrderInfoDropdown() {
   const [open, setOpen] = useState(false);
 
   return (
-    <div className="w-full border border-gray-200 overflow-hidden bg-white shadow-sm">
+    <div className="w-full border-b-2 border-gray-200 overflow-hidden bg-[#FFF7FF] shadow-sm">
       {/* Header */}
       <button
         onClick={() => setOpen(!open)}
         className="w-full flex items-center justify-between px-5 py-4 text-left hover:bg-gray-50 transition"
       >
         <div className="flex items-center gap-3">
-          <div className="bg-pink-500 text-white p-2 rounded-full">
+          {/* <div className="bg-pink-500 text-white p-2 rounded-full">
             <Info size={18} />
-          </div>
+          </div> */}
 
           <div>
             <h3 className="font-semibold text-gray-900" style={{ fontFamily: 'Cormorant Garamond, serif' }}>
               Pre-Order Information
             </h3>
-            <p className="text-sm text-gray-500 font-montserrat">
+            {/* <p className="text-sm text-gray-500 font-montserrat">
               Learn how to pre-order
-            </p>
+            </p> */}
           </div>
         </div>
 
