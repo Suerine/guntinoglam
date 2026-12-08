@@ -294,6 +294,52 @@ const ProductPage = () => {
               </div>
             </div>
 
+            {/* Size selector */}
+            {product.sizes?.length > 0 && (
+              <div>
+                <div className="flex items-center justify-between mb-3">
+                  <p className="prod-dm text-xs tracking-[0.2em] uppercase text-gray-600 font-medium">Select Size</p>
+                  {selectedSize && (() => {
+                    const selectedSizeStock = product.sizes?.find(
+                      (sizeObj) => sizeObj.size === selectedSize
+                    )?.stock || 0
+
+                    return (
+                      <p className="prod-dm text-xs text-black font-medium flex items-center gap-2">
+                        <span>Selected: <span className="text-pink-500">{selectedSize}</span></span>
+                        <span className="text-gray-500">•</span>
+                        <span className={selectedSizeStock > 0 ? "text-gray-600" : "text-red-600"}>
+                          {selectedSizeStock} {selectedSizeStock === 1 ? "piece" : "pieces"} left
+                        </span>
+                      </p>
+                    )
+                  })()}
+                </div>
+                <div className="grid grid-cols-5 sm:grid-cols-6 gap-2">
+                  {product.sizes.map((sizeObj, index) => {
+                    const sizeOutOfStock = sizeObj.stock === 0
+                    return (
+                      <button
+                        key={index}
+                        type="button"
+                        onClick={() => !sizeOutOfStock && setSelectedSize(sizeObj.size)}
+                        disabled={sizeOutOfStock}
+                        className={`py-2.5 text-sm prod-dm font-medium border-2 transition-all duration-200 text-center
+                          ${selectedSize === sizeObj.size
+                            ? "bg-black text-white border-black"
+                            : sizeOutOfStock
+                            ? "bg-gray-100 text-gray-400 border-gray-200 cursor-not-allowed opacity-50"
+                            : "bg-white text-gray-600 border-gray-300 hover:border-black hover:text-black"
+                          }`}
+                      >
+                        {sizeObj.size}
+                      </button>
+                    )
+                  })}
+                </div>
+              </div>
+            )}
+
             {/* Rental info */}
             {product.isRentable && (
               <div className="bg-pink-300 border border-pink-200 p-4">
